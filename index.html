@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sports Log</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      import { Elm } from '/src/Main.elm'
+      const token = localStorage.getItem('sports_log_token')
+      const app = Elm.Main.init({
+        node: document.getElementById('app'),
+        flags: { token: token || null },
+      })
+      app.ports.saveToken.subscribe(function (t) {
+        localStorage.setItem('sports_log_token', t)
+      })
+      app.ports.clearToken.subscribe(function () {
+        localStorage.removeItem('sports_log_token')
+      })
+    </script>
+  </body>
+</html>
